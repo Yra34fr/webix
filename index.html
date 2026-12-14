@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Створення сайтів під ключ, які приносять клієнтів | WEBIX</title>
+  <meta name="description" content="Лендинги, корпоративні сайти та інтернет-магазини під ключ: сучасний дизайн, адаптація під телефони та базове SEO.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:title" content="Сайти під ключ, які приносять клієнтів">
+  <meta property="og:description" content="Лендинги, корпоративні сайти та інтернет-магазини. Напишіть у Telegram.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+    }
+  </style>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; background: #09090b; }
+    body { background: #09090b; color: #e4e4e7; font-family: "Manrope Variable", system-ui, sans-serif; }
+
+    .grad-text {
+      background: linear-gradient(100deg, #38bdf8, #6366f1 50%, #a855f7);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(100deg, #2563eb, #4f46e5 50%, #7c3aed);
+      color: #fff; box-shadow: 0 8px 30px -8px rgba(99,102,241,.7);
+      transition: transform .25s, box-shadow .25s, filter .25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 14px 40px -8px rgba(99,102,241,.9); }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
+      transition: transform .25s, background .25s, border-color .25s;
+    }
+    .btn-ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.28); }
+
+    /* Glassmorphism */
+    .card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(99,102,241,.18), transparent 60%);
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(129,140,248,.45); box-shadow: 0 24px 60px -30px rgba(99,102,241,.7); }
+    .card:hover::before { opacity: 1; }
+    .card-featured { border-color: rgba(129,140,248,.6); box-shadow: 0 30px 80px -35px rgba(124,58,237,.9); }
+
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent);
+              mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000, transparent);
+    }
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+
+    .field {
+      width: 100%; border-radius: .75rem; padding: .85rem 1rem; color: #fff; font-size: 1rem;
+      background: rgba(9,9,11,.6); border: 1px solid rgba(255,255,255,.12); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.25); }
+    .field[aria-invalid="true"] { border-color: #f87171; }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .float { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#09090b]/70 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Головна навігація">
+      <a href="#top" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-white">
+        <span class="btn-primary grid h-8 w-8 place-items-center rounded-lg text-sm">W</span>
+        WEB<span class="grad-text">IX</span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm text-zinc-400 md:flex">
+        <a href="#services" class="transition hover:text-white">Послуги</a>
+        <a href="#portfolio" class="transition hover:text-white">Портфоліо</a>
+        <a href="#pricing" class="transition hover:text-white">Ціни</a>
+        <a href="#process" class="transition hover:text-white">Етапи</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a data-tg="Привіт! Хочу замовити сайт. Підкажіть по термінах і деталях."
+           href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener"
+           class="btn-primary rounded-lg px-4 py-2 text-sm font-semibold">Замовити сайт</a>
+        <button id="burger" type="button" class="btn-ghost grid h-9 w-9 place-items-center rounded-lg md:hidden"
+                aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-[#09090b]/95 px-5 py-3 md:hidden">
+      <a href="#services" class="block py-3 text-zinc-300">Послуги</a>
+      <a href="#portfolio" class="block py-3 text-zinc-300">Портфоліо</a>
+      <a href="#pricing" class="block py-3 text-zinc-300">Ціни</a>
+      <a href="#process" class="block py-3 text-zinc-300">Етапи</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="relative px-5 pt-32 pb-20 sm:pt-40">
+      <div class="grid-bg pointer-events-none absolute inset-0"></div>
+      <div class="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[130px]"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
+        <div class="reveal text-center lg:text-left">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+            Приймаю нові проєкти
+          </p>
+          <h1 class="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl">
+            Сайти під ключ, які <span class="grad-text">приносять клієнтів</span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-zinc-400 lg:mx-0">
+            Від ідеї до запуску: структура, дизайн, розробка та публікація. Ви отримуєте швидкий сайт, який зрозуміло пояснює вашу пропозицію й веде відвідувача до заявки.
+          </p>
+
+          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <a href="#pricing" class="btn-primary rounded-xl px-7 py-4 text-center font-semibold">Обрати тариф</a>
+            <a data-tg="Привіт! Хочу обговорити створення сайту."
+               href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener"
+               class="btn-ghost inline-flex items-center justify-center gap-2 rounded-xl px-7 py-4 font-semibold text-white">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l12-9"/></svg>
+              Написати в Telegram
+            </a>
+          </div>
+
+          <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-500 lg:justify-start">
+            <li>✓ Без складних брифів</li>
+            <li>✓ Пряме спілкування з виконавцем</li>
+            <li>✓ Ціна відома до старту</li>
+          </ul>
+        </div>
+
+        <!-- Візуальний блок -->
+        <div class="reveal relative" aria-hidden="true">
+          <div class="float">
+            <div class="rounded-2xl border border-white/10 bg-zinc-900/70 p-2 shadow-2xl shadow-indigo-950/60 backdrop-blur">
+              <div class="flex items-center gap-1.5 px-3 py-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+                <span class="ml-3 flex-1 rounded-md bg-white/5 px-3 py-1 text-[11px] text-zinc-500">vash-biznes.ua</span>
+              </div>
+              <div class="rounded-xl bg-[#0c0c10] p-5">
+                <div class="flex items-center justify-between">
+                  <div class="h-3 w-20 rounded bg-white/20"></div>
+                  <div class="flex gap-2">
+                    <div class="h-2 w-8 rounded bg-white/10"></div>
+                    <div class="h-2 w-8 rounded bg-white/10"></div>
+                    <div class="h-2 w-8 rounded bg-white/10"></div>
+                  </div>
+                </div>
+                <div class="mt-8 h-5 w-4/5 rounded bg-white/80"></div>
+                <div class="mt-3 h-5 w-3/5 rounded bg-gradient-to-r from-sky-400 to-violet-500"></div>
+                <div class="mt-4 h-2 w-2/3 rounded bg-white/10"></div>
+                <div class="mt-5 flex gap-2">
+                  <div class="h-8 w-28 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600"></div>
+                  <div class="h-8 w-20 rounded-lg border border-white/10"></div>
+                </div>
+                <div class="mt-8 grid grid-cols-3 gap-3">
+                  <div class="h-20 rounded-lg border border-white/10 bg-white/5 p-3"><div class="h-5 w-5 rounded bg-sky-400/50"></div><div class="mt-4 h-2 w-full rounded bg-white/10"></div></div>
+                  <div class="h-20 rounded-lg border border-white/10 bg-white/5 p-3"><div class="h-5 w-5 rounded bg-indigo-400/50"></div><div class="mt-4 h-2 w-full rounded bg-white/10"></div></div>
+                  <div class="h-20 rounded-lg border border-white/10 bg-white/5 p-3"><div class="h-5 w-5 rounded bg-violet-400/50"></div><div class="mt-4 h-2 w-full rounded bg-white/10"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float absolute -bottom-6 left-2 rounded-xl border border-white/10 bg-zinc-900/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-6" style="animation-delay:-3s">
+            <p class="text-xs text-zinc-500">Приклад сповіщення</p>
+            <p class="text-sm font-semibold text-white">💬 Нова заявка з сайту</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПЕРЕВАГИ / ПОСЛУГИ ===================== -->
+    <section id="services" class="px-5 py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400">Послуги</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Усе, щоб сайт <span class="grad-text">працював на вас</span></h2>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal">
+            <article class="card h-full rounded-2xl p-6">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-sky-500/15 text-xl">⚡</div>
+              <h3 class="mt-5 text-lg font-bold text-white">Швидкий запуск</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Лендинг за 5–7 робочих днів після узгодження матеріалів. Без місяців очікування.</p>
+            </article>
+          </div>
+          <div class="reveal" style="transition-delay:.08s">
+            <article class="card h-full rounded-2xl p-6">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-500/15 text-xl">📱</div>
+              <h3 class="mt-5 text-lg font-bold text-white">Адаптація під мобільні</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Зручні кнопки й читабельний текст на телефонах, планшетах і великих екранах.</p>
+            </article>
+          </div>
+          <div class="reveal" style="transition-delay:.16s">
+            <article class="card h-full rounded-2xl p-6">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-violet-500/15 text-xl">✨</div>
+              <h3 class="mt-5 text-lg font-bold text-white">Сучасний дизайн</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Візуал під вашу нішу та продумана структура, яка підводить людину до дії.</p>
+            </article>
+          </div>
+          <div class="reveal" style="transition-delay:.24s">
+            <article class="card h-full rounded-2xl p-6">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-teal-500/15 text-xl">🔍</div>
+              <h3 class="mt-5 text-lg font-bold text-white">Базове SEO</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Заголовки, метаописи, коректна розмітка та оптимізація швидкості для пошуковиків.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПОРТФОЛІО ===================== -->
+    <section id="portfolio" class="px-5 py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400">Портфоліо</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Концепти для <span class="grad-text">різних ніш</span></h2>
+          <p class="mt-4 text-zinc-400">Демонстраційні проєкти, що показують підхід до структури та дизайну.</p>
+        </div>
+
+        <!-- Замініть концепти на реальні кейси: скріншот, ніша, результат, посилання -->
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+
+          <div class="reveal">
+            <article class="card h-full rounded-2xl p-3">
+              <div class="h-52 rounded-xl bg-gradient-to-br from-sky-500/30 via-cyan-500/10 to-zinc-900 p-5" aria-hidden="true">
+                <div class="h-full rounded-lg border border-white/10 bg-[#0b1218] p-4">
+                  <div class="h-2 w-16 rounded bg-cyan-300/60"></div>
+                  <div class="mt-5 h-4 w-3/5 rounded bg-white/75"></div>
+                  <div class="mt-2 h-4 w-2/5 rounded bg-white/75"></div>
+                  <div class="mt-4 h-7 w-28 rounded-full bg-cyan-400"></div>
+                  <div class="mt-4 grid grid-cols-3 gap-2"><div class="h-8 rounded bg-white/5"></div><div class="h-8 rounded bg-white/5"></div><div class="h-8 rounded bg-white/5"></div></div>
+                </div>
+              </div>
+              <div class="p-4">
+                <span class="rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">Демо-концепт · Лендинг</span>
+                <h3 class="mt-3 text-xl font-bold text-white">Стоматологічна клініка</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400"><b class="text-zinc-200">Мета:</b> отримувати записи на консультацію. Рішення: послуги з цінами, блок про лікарів і кнопка запису на кожному екрані.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" style="transition-delay:.1s">
+            <article class="card h-full rounded-2xl p-3">
+              <div class="h-52 rounded-xl bg-gradient-to-br from-amber-500/30 via-orange-500/10 to-zinc-900 p-5" aria-hidden="true">
+                <div class="grid h-full grid-cols-2 gap-4 rounded-lg border border-white/10 bg-[#15100b] p-4">
+                  <div>
+                    <div class="h-2 w-12 rounded bg-amber-300/60"></div>
+                    <div class="mt-6 h-4 w-full rounded bg-white/75"></div>
+                    <div class="mt-2 h-4 w-3/4 rounded bg-white/75"></div>
+                    <div class="mt-5 h-7 w-24 rounded-md bg-amber-500"></div>
+                  </div>
+                  <div class="self-center justify-self-center h-28 w-28 rounded-full bg-gradient-to-br from-amber-300 to-orange-700"></div>
+                </div>
+              </div>
+              <div class="p-4">
+                <span class="rounded-full bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">Демо-концепт · Лендинг</span>
+                <h3 class="mt-3 text-xl font-bold text-white">Кав’ярня з доставкою</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400"><b class="text-zinc-200">Мета:</b> збільшити кількість замовлень напряму. Рішення: наочне меню, акційний блок і замовлення в месенджері.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal">
+            <article class="card h-full rounded-2xl p-3">
+              <div class="h-52 rounded-xl bg-gradient-to-br from-emerald-500/30 via-teal-500/10 to-zinc-900 p-5" aria-hidden="true">
+                <div class="h-full rounded-lg border border-white/10 bg-[#0a1411] p-4">
+                  <div class="flex justify-between"><div class="h-2 w-16 rounded bg-emerald-300/60"></div><div class="h-2 w-24 rounded bg-white/10"></div></div>
+                  <div class="mt-5 flex h-24 items-end gap-2">
+                    <div class="h-1/2 flex-1 rounded-t bg-emerald-400/25"></div>
+                    <div class="h-3/4 flex-1 rounded-t bg-emerald-400/40"></div>
+                    <div class="h-2/3 flex-1 rounded-t bg-emerald-400/30"></div>
+                    <div class="h-full flex-1 rounded-t bg-emerald-400/60"></div>
+                    <div class="h-4/5 flex-1 rounded-t bg-emerald-400/45"></div>
+                  </div>
+                  <div class="mt-3 h-3 w-1/2 rounded bg-white/70"></div>
+                </div>
+              </div>
+              <div class="p-4">
+                <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Демо-концепт · Корпоративний сайт</span>
+                <h3 class="mt-3 text-xl font-bold text-white">Будівельна компанія</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400"><b class="text-zinc-200">Мета:</b> викликати довіру та збирати запити на кошторис. Рішення: каталог об’єктів, етапи робіт і форма розрахунку.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" style="transition-delay:.1s">
+            <article class="card h-full rounded-2xl p-3">
+              <div class="h-52 rounded-xl bg-gradient-to-br from-fuchsia-500/30 via-violet-500/10 to-zinc-900 p-5" aria-hidden="true">
+                <div class="h-full rounded-lg border border-white/10 bg-[#120c16] p-4">
+                  <div class="flex justify-between"><div class="h-2 w-14 rounded bg-fuchsia-300/60"></div><div class="h-3 w-3 rounded-full bg-white/40"></div></div>
+                  <div class="mt-4 grid grid-cols-3 gap-3">
+                    <div><div class="h-20 rounded-md bg-gradient-to-b from-fuchsia-400/50 to-fuchsia-900/30"></div><div class="mt-2 h-2 w-3/4 rounded bg-white/30"></div><div class="mt-2 h-4 rounded bg-white/10"></div></div>
+                    <div><div class="h-20 rounded-md bg-gradient-to-b from-violet-400/50 to-violet-900/30"></div><div class="mt-2 h-2 w-3/4 rounded bg-white/30"></div><div class="mt-2 h-4 rounded bg-white/10"></div></div>
+                    <div><div class="h-20 rounded-md bg-gradient-to-b from-indigo-400/50 to-indigo-900/30"></div><div class="mt-2 h-2 w-3/4 rounded bg-white/30"></div><div class="mt-2 h-4 rounded bg-white/10"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4">
+                <span class="rounded-full bg-fuchsia-400/10 px-3 py-1 text-xs font-semibold text-fuchsia-300">Демо-концепт · Інтернет-магазин</span>
+                <h3 class="mt-3 text-xl font-bold text-white">Магазин одягу</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400"><b class="text-zinc-200">Мета:</b> продавати без переписки про кожен товар. Рішення: каталог з фільтрами, кошик і просте оформлення.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЦІНИ ===================== -->
+    <section id="pricing" class="relative px-5 py-20">
+      <div class="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[700px] max-w-full -translate-x-1/2 rounded-full bg-violet-600/15 blur-[120px]"></div>
+      <div class="relative mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400">Ціни</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Оберіть свій <span class="grad-text">тариф</span></h2>
+          <p class="mt-4 text-zinc-400">Точну вартість фіксуємо після обговорення задачі, ще до старту робіт.</p>
+        </div>
+
+        <div class="mt-14 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div class="reveal">
+            <article class="card flex h-full flex-col rounded-2xl p-7">
+              <h3 class="text-xl font-bold text-white">Landing Page</h3>
+              <p class="mt-2 text-sm text-zinc-400">Одна сторінка для послуги, продукту чи рекламної кампанії.</p>
+              <p class="mt-6 text-zinc-500">від <span class="text-4xl font-extrabold text-white">$1500</span></p>
+              <p class="mt-1 text-sm text-zinc-500">5–7 робочих днів</p>
+              <ul class="mt-6 mb-8 space-y-3 text-sm text-zinc-300">
+                <li>✓ Структура під заявки</li>
+                <li>✓ Адаптивний дизайн</li>
+                <li>✓ Форма зв’язку / Telegram</li>
+                <li>✓ Базове SEO</li>
+              </ul>
+              <a data-tg="Привіт! Хочу замовити Landing Page. Підкажіть по термінах і деталях."
+                 href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener"
+                 class="btn-ghost mt-auto block rounded-xl py-3.5 text-center font-semibold text-white">Замовити Landing Page</a>
+            </article>
+          </div>
+
+          <div class="reveal" style="transition-delay:.1s">
+            <article class="card card-featured flex h-full flex-col rounded-2xl p-7">
+              <span class="mb-3 self-start rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1 text-xs font-bold text-white">Рекомендую для бізнесу</span>
+              <h3 class="text-xl font-bold text-white">Корпоративний сайт</h3>
+              <p class="mt-2 text-sm text-zinc-400">Повноцінна присутність компанії з кількома сторінками.</p>
+              <p class="mt-6 text-zinc-500">від <span class="grad-text text-4xl font-extrabold">$3000</span></p>
+              <p class="mt-1 text-sm text-zinc-500">2–3 тижні</p>
+              <ul class="mt-6 mb-8 space-y-3 text-sm text-zinc-300">
+                <li>✓ До 7 сторінок</li>
+                <li>✓ Індивідуальний дизайн</li>
+                <li>✓ Зручне редагування контенту</li>
+                <li>✓ Базове SEO та аналітика</li>
+              </ul>
+              <a data-tg="Привіт! Хочу замовити Корпоративний сайт. Підкажіть по термінах і деталях."
+                 href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener"
+                 class="btn-primary mt-auto block rounded-xl py-3.5 text-center font-semibold">Замовити корпоративний сайт</a>
+            </article>
+          </div>
+
+          <div class="reveal md:col-span-2 lg:col-span-1" style="transition-delay:.2s">
+            <article class="card flex h-full flex-col rounded-2xl p-7">
+              <h3 class="text-xl font-bold text-white">Інтернет-магазин</h3>
+              <p class="mt-2 text-sm text-zinc-400">Онлайн-продажі з каталогом, кошиком та оформленням замовлень.</p>
+              <p class="mt-6 text-zinc-500">від <span class="text-4xl font-extrabold text-white">$5000</span></p>
+              <p class="mt-1 text-sm text-zinc-500">від 4 тижнів</p>
+              <ul class="mt-6 mb-8 space-y-3 text-sm text-zinc-300">
+                <li>✓ Каталог, фільтри, кошик</li>
+                <li>✓ Підключення оплати та доставки</li>
+                <li>✓ Панель керування товарами</li>
+                <li>✓ Базове SEO та аналітика</li>
+              </ul>
+              <a data-tg="Привіт! Хочу замовити Інтернет-магазин. Підкажіть по термінах і деталях."
+                 href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener"
+                 class="btn-ghost mt-auto block rounded-xl py-3.5 text-center font-semibold text-white">Замовити магазин</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЕТАПИ ===================== -->
+    <section id="process" class="px-5 py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400">Етапи</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Від повідомлення до <span class="grad-text">запуску</span></h2>
+        </div>
+        <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal">
+            <div class="card h-full rounded-2xl p-6">
+              <span class="grad-text text-3xl font-extrabold">01</span>
+              <h3 class="mt-4 font-bold text-white">Обговорення</h3>
+              <p class="mt-2 text-sm text-zinc-400">Пишете в Telegram, визначаємо мету, обсяг, ціну та терміни.</p>
+            </div>
+          </li>
+          <li class="reveal" style="transition-delay:.08s">
+            <div class="card h-full rounded-2xl p-6">
+              <span class="grad-text text-3xl font-extrabold">02</span>
+              <h3 class="mt-4 font-bold text-white">Прототип і дизайн</h3>
+              <p class="mt-2 text-sm text-zinc-400">Показую структуру та візуал, вносимо правки до погодження.</p>
+            </div>
+          </li>
+          <li class="reveal" style="transition-delay:.16s">
+            <div class="card h-full rounded-2xl p-6">
+              <span class="grad-text text-3xl font-extrabold">03</span>
+              <h3 class="mt-4 font-bold text-white">Розробка</h3>
+              <p class="mt-2 text-sm text-zinc-400">Верстаю, підключаю форми та перевіряю на різних пристроях.</p>
+            </div>
+          </li>
+          <li class="reveal" style="transition-delay:.24s">
+            <div class="card h-full rounded-2xl p-6">
+              <span class="grad-text text-3xl font-extrabold">04</span>
+              <h3 class="mt-4 font-bold text-white">Запуск</h3>
+              <p class="mt-2 text-sm text-zinc-400">Публікую на домені та показую, як користуватися сайтом.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ШВИДКЕ ЗВЕРНЕННЯ ===================== -->
+    <section id="contact" class="px-5 py-20">
+      <div class="reveal mx-auto max-w-5xl">
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-600/20 via-white/[0.03] to-violet-600/20 p-6 backdrop-blur sm:p-10">
+          <div class="grid gap-10 lg:grid-cols-2">
+            <div>
+              <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Розкажіть про <span class="grad-text">ваш проєкт</span></h2>
+              <p class="mt-4 leading-relaxed text-zinc-400">Заповніть три поля. Відкриється Telegram із готовим повідомленням, яке залишиться тільки надіслати.</p>
+              <p class="mt-6 text-sm text-zinc-500">Напряму: <a data-tg="Привіт! Маю питання щодо створення сайту." href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener" class="font-semibold text-indigo-300 hover:text-white">@y_r_i_k_k_12</a></p>
+            </div>
+
+            <form id="leadForm" class="space-y-4" novalidate>
+              <div>
+                <label for="name" class="mb-1.5 block text-sm font-medium text-zinc-300">Ім’я</label>
+                <input id="name" name="name" class="field" type="text" autocomplete="name" maxlength="60" placeholder="Як до вас звертатися" required>
+              </div>
+              <div>
+                <label for="type" class="mb-1.5 block text-sm font-medium text-zinc-300">Тип сайту / ніша</label>
+                <input id="type" name="type" class="field" type="text" maxlength="100" placeholder="Наприклад: лендинг для салону краси" required>
+              </div>
+              <div>
+                <label for="message" class="mb-1.5 block text-sm font-medium text-zinc-300">Короткий опис задачі</label>
+                <textarea id="message" name="message" class="field resize-y" rows="4" maxlength="500" placeholder="Що потрібно, для кого, бажані терміни" required></textarea>
+              </div>
+              <p id="formError" class="hidden text-sm text-red-400" role="alert">Будь ласка, заповніть усі поля.</p>
+              <button type="submit" class="btn-primary w-full rounded-xl py-4 font-semibold">Відкрити чат і написати в Telegram</button>
+              <p id="formFallback" class="hidden text-center text-sm text-zinc-400">
+                Чат не відкрився? <a id="formLink" href="#" target="_blank" rel="noopener" class="font-semibold text-indigo-300 underline">Відкрити вручну</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-white/10 px-5 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 text-sm text-zinc-500 sm:flex-row">
+      <p>© <span id="year">2026</span> WEBIX. Усі права захищені.</p>
+      <div class="flex gap-6">
+        <a data-tg="Привіт! Пишу з вашого сайту." href="https://t.me/y_r_i_k_k_12" target="_blank" rel="noopener" class="transition hover:text-white">Telegram</a>
+        <!-- Додайте свої профілі та приберіть коментар:
+        <a href="https://instagram.com/ВАШ_ПРОФІЛЬ" target="_blank" rel="noopener" class="transition hover:text-white">Instagram</a>
+        <a href="https://github.com/ВАШ_ПРОФІЛЬ" target="_blank" rel="noopener" class="transition hover:text-white">GitHub</a>
+        -->
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Налаштування =====
+    const TG_USERNAME = 'y_r_i_k_k_12';
+    const tgLink = (text) => `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(text)}`;
+
+    // ===== Кнопки з готовим текстом =====
+    document.querySelectorAll('[data-tg]').forEach((a) => { a.href = tgLink(a.dataset.tg); });
+
+    // ===== Форма швидкого звернення =====
+    const form = document.getElementById('leadForm');
+    const formError = document.getElementById('formError');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fields = [form.elements['name'], form.elements['type'], form.elements['message']];
+      fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.value.trim())));
+
+      const firstEmpty = fields.find((f) => !f.value.trim());
+      formError.classList.toggle('hidden', !firstEmpty);
+      if (firstEmpty) { firstEmpty.focus(); return; }
+
+      const [name, type, message] = fields.map((f) => f.value.trim());
+      const url = tgLink(
+        `Привіт! Мене звати ${name}.\n\n` +
+        `Тип сайту / ніша: ${type}\n` +
+        `Задача: ${message}\n\n` +
+        `Підкажіть по термінах і вартості.`
+      );
+
+      document.getElementById('formLink').href = url;
+      document.getElementById('formFallback').classList.remove('hidden');
+
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url; // якщо браузер заблокував нову вкладку
+    });
+
+    form.addEventListener('input', (e) => {
+      if (e.target.value.trim()) e.target.removeAttribute('aria-invalid');
+    });
+
+    // ===== Мобільне меню =====
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+    const setMenu = (open) => {
+      menu.classList.toggle('hidden', !open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    };
+    burger.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+    // ===== Поява блоків при скролі =====
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
+
+    // ===== Підсвітка картки за курсором =====
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - r.left}px`);
+        card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
